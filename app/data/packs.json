@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "lang": "en",
+  "packs": [
+    {
+      "id": "rio-slang", "en": "Rio Slang", "pt": "Gírias do Rio", "offer": "bump1", "price_usd": 5.90,
+      "intro": "Talk like a carioca. The words you'll hear on the beach, in the bar and on the street — what they mean and when to use them.",
+      "say": [
+        { "en": "Thanks! / Cheers!", "pt": "Valeu!", "say": "vah-LEH-oo", "note": "The most used 'thank you' in Rio. Casual and friendly." },
+        { "en": "All good? / Cool?", "pt": "Beleza?", "say": "beh-LEH-zah", "note": "Hello, OK and 'deal' in one word. Answer: Beleza!" },
+        { "en": "What's up!", "pt": "Coé!", "say": "koh-EH", "note": "Pure Rio. Short for 'qual é?'." },
+        { "en": "Bro / Dude", "pt": "Mermão", "say": "mehr-MOWNG", "note": "From 'meu irmão' (my brother)." },
+        { "en": "Wow! / No way!", "pt": "Caraca!", "say": "kah-RAH-kah" },
+        { "en": "Cool / Awesome", "pt": "Maneiro", "say": "mah-NAY-roo", "note": "Que maneiro! = How cool!" },
+        { "en": "Insane (good or bad)", "pt": "Sinistro", "say": "see-NEES-troo", "note": "A sinistro party is an amazing party." },
+        { "en": "Really / Super", "pt": "Mó", "say": "moh", "note": "Mó calor = super hot. Mó legal = really cool." },
+        { "en": "Let's go!", "pt": "Partiu!", "say": "par-CHEE-oo" },
+        { "en": "Shall we go?", "pt": "Bora?", "say": "BOH-rah", "note": "Answer yes with: Bora!" },
+        { "en": "Sure! / Deal!", "pt": "Demorou!", "say": "deh-moh-ROH", "note": "Literally 'took long', but it means 'yes, let's do it'." },
+        { "en": "Chill / Easy / All good", "pt": "Suave", "say": "SWAH-vee", "note": "Tá suave = it's all good." },
+        { "en": "You know? / Get it?", "pt": "Tá ligado?", "say": "tah lee-GAH-doo" },
+        { "en": "Where is it?", "pt": "Cadê?", "say": "kah-DEH", "note": "Cadê o banheiro? = Where's the bathroom?" },
+        { "en": "A hangout / A night out", "pt": "Rolê", "say": "hoh-LEH", "note": "Vamos dar um rolê? = Want to go out?" },
+        { "en": "For real / Straight talk", "pt": "Papo reto", "say": "PAH-poo HEH-too" },
+        { "en": "Seriously? / Come on!", "pt": "Fala sério!", "say": "FAH-lah SEH-ryoo" },
+        { "en": "You're kidding!", "pt": "Tá de brincadeira!", "say": "tah jee breen-kah-DAY-rah" },
+        { "en": "Don't mention it! / Wow, what's that?", "pt": "Que isso!", "say": "kee EE-soo", "note": "Said when someone thanks you. Also means surprise." },
+        { "en": "I'm annoyed / upset", "pt": "Tô bolado", "say": "toh boh-LAH-doo" },
+        { "en": "To joke around", "pt": "Zoar", "say": "zoh-AR", "note": "Tô zoando! = I'm just kidding!" },
+        { "en": "Someone who lets you down", "pt": "Vacilão", "say": "vah-see-LOWNG", "note": "Don't be one: be on time and pay your share." },
+        { "en": "Cracker (in Rio)", "pt": "Biscoito", "say": "bees-KOY-too", "note": "In Rio it's 'biscoito', never 'bolacha'. Locals take this seriously." }
+      ],
+      "hear": [
+        { "en": "Foreigner (usually friendly)", "pt": "Gringo", "say": "GREEN-goo", "note": "Not an insult. Everyone from abroad is a gringo." },
+        { "en": "Hey, my friend!", "pt": "Fala, meu querido!", "say": "FAH-lah MEH-oo keh-REE-doo" },
+        { "en": "Calm down, relax!", "pt": "Relaxa!", "say": "heh-LAH-shah" },
+        { "en": "Stay cool, all good.", "pt": "Fica tranquilo.", "say": "FEE-kah tran-KWEE-loo" }
+      ]
+    },
+    {
+      "id": "love-family", "en": "Love & Family", "pt": "Amor e Família", "offer": "bump2", "price_usd": 6.90,
+      "intro": "Dating a Brazilian? Meet the family, survive Sunday lunch and say the sweet stuff right.",
+      "say": [
+        { "en": "Nice to meet you!", "pt": "Prazer em conhecer!", "say": "prah-ZEHR ayng koh-nyeh-SEHR" },
+        { "en": "I'm very happy to be here.", "pt": "Estou muito feliz de estar aqui.", "say": "es-TOH MWEEN-too feh-LEES jee es-TAR ah-KEE" },
+        { "en": "Your home is beautiful.", "pt": "Sua casa é linda.", "say": "SOO-ah KAH-zah eh LEEN-dah" },
+        { "en": "Can I help?", "pt": "Posso ajudar?", "say": "POH-soo ah-zhoo-DAR", "note": "Offer to help in the kitchen. It always wins points." },
+        { "en": "The food is delicious!", "pt": "A comida está deliciosa!", "say": "ah koh-MEE-dah es-TAH deh-lee-SYOH-zah" },
+        { "en": "Just a little more, please.", "pt": "Só mais um pouquinho, por favor.", "say": "soh mys oong poh-KEE-nyoo" },
+        { "en": "Thank you so much for lunch.", "pt": "Muito obrigado pelo almoço.", "say": "MWEEN-too oh-bree-GAH-doo PEH-loo ow-MOH-soo" },
+        { "en": "I love your daughter. / I love your son.", "pt": "Eu amo a sua filha. / Eu amo o seu filho.", "say": "EH-oo AH-moo ah SOO-ah FEE-lyah / oo SEH-oo FEE-lyoo" },
+        { "en": "Mother-in-law / Father-in-law", "pt": "Sogra / Sogro", "say": "SOH-grah / SOH-groo" },
+        { "en": "I love you.", "pt": "Eu te amo.", "say": "EH-oo chee AH-moo" },
+        { "en": "My love", "pt": "Meu amor", "say": "MEH-oo ah-MOR" },
+        { "en": "You're beautiful.", "pt": "Você é linda. / Você é lindo.", "say": "voh-SEH eh LEEN-dah / LEEN-doo" },
+        { "en": "I miss you.", "pt": "Estou com saudade de você.", "say": "es-TOH kohng sow-DAH-jee jee voh-SEH", "note": "Saudade = missing someone deeply. Brazilians love this word." },
+        { "en": "Want to go out with me?", "pt": "Quer sair comigo?", "say": "kehr sah-EER koh-MEE-goo" },
+        { "en": "How was your day?", "pt": "Como foi o seu dia?", "say": "KOH-moo foy oo SEH-oo JEE-ah" },
+        { "en": "Happy birthday!", "pt": "Feliz aniversário!", "say": "feh-LEES ah-nee-vehr-SAH-ryoo" }
+      ],
+      "hear": [
+        { "en": "Make yourself at home.", "pt": "Fica à vontade.", "say": "FEE-kah ah vohn-TAH-jee" },
+        { "en": "Have you eaten? Eat more!", "pt": "Já comeu? Come mais!", "say": "zhah koh-MEH-oo? KOH-mee mys" },
+        { "en": "When are you getting married?", "pt": "Quando vocês vão casar?", "say": "KWAN-doo voh-SEHS vowng kah-ZAR", "note": "You will hear this. Smile and say: Logo, logo! (Soon!)" },
+        { "en": "Come back anytime!", "pt": "Volta sempre!", "say": "VOHL-tah SEM-pree" },
+        { "en": "Do you like Brazil?", "pt": "Tá gostando do Brasil?", "say": "tah gohs-TAN-doo doo brah-ZEEOO" }
+      ]
+    },
+    {
+      "id": "carnaval", "en": "Carnaval & Nightlife", "pt": "Carnaval e Noite", "offer": "bump3", "price_usd": 5.90,
+      "intro": "Blocos, the Sambadrome, costumes and parties — plus the phrases that keep you safe at night.",
+      "say": [
+        { "en": "Where is there a bloco today?", "pt": "Onde tem bloco hoje?", "say": "OHN-jee tayng BLOH-koo OH-zhee", "note": "Bloco = free street party with a band." },
+        { "en": "What time does the bloco start?", "pt": "Que horas começa o bloco?", "say": "kee OH-rahs koh-MEH-sah oo BLOH-koo" },
+        { "en": "Let's go to the bloco!", "pt": "Bora pro bloco!", "say": "BOH-rah proo BLOH-koo" },
+        { "en": "I love your costume!", "pt": "Adorei sua fantasia!", "say": "ah-doh-RAY SOO-ah fan-tah-ZEE-ah" },
+        { "en": "Where do I buy an abadá?", "pt": "Onde compro abadá?", "say": "OHN-jee KOHN-proo ah-bah-DAH", "note": "Abadá = the shirt that works as your ticket to a party or trio." },
+        { "en": "Where is the Sambadrome?", "pt": "Onde fica o Sambódromo?", "say": "OHN-jee FEE-kah oo sam-BOH-droh-moo" },
+        { "en": "Which samba school is this?", "pt": "Que escola é essa?", "say": "kee es-KOH-lah eh EH-sah" },
+        { "en": "Teach me to samba?", "pt": "Me ensina a sambar?", "say": "mee en-SEE-nah ah sam-BAR" },
+        { "en": "What song is this?", "pt": "Que música é essa?", "say": "kee MOO-zee-kah eh EH-sah" },
+        { "en": "Where is there a party tonight?", "pt": "Onde tem festa hoje?", "say": "OHN-jee tayng FES-tah OH-zhee" },
+        { "en": "A water, please.", "pt": "Uma água, por favor.", "say": "OO-mah AH-gwah, por fah-VOR" },
+        { "en": "Where are my friends?", "pt": "Cadê meus amigos?", "say": "kah-DEH MEH-oos ah-MEE-goos" },
+        { "en": "No, thank you.", "pt": "Não, obrigado.", "say": "nowng, oh-bree-GAH-doo" },
+        { "en": "Leave me alone.", "pt": "Me deixa em paz.", "say": "mee DAY-shah ayng PAHS" },
+        { "en": "Can you call me an Uber?", "pt": "Chama um Uber pra mim?", "say": "SHAH-mah oong OO-ber prah meeng" }
+      ],
+      "hear": [
+        { "en": "Water! Beer! (street vendors)", "pt": "Olha a água! Olha a cerveja!", "say": "OH-lyah ah AH-gwah! OH-lyah ah sehr-VEH-zhah" },
+        { "en": "Watch your phone.", "pt": "Cuidado com o celular.", "say": "kwee-DAH-doo kohng oo seh-loo-LAR", "note": "Keep your phone in a front pocket or a pouch under your shirt." },
+        { "en": "It's packed.", "pt": "Tá lotado.", "say": "tah loh-TAH-doo" },
+        { "en": "No means no.", "pt": "Não é não.", "say": "nowng eh nowng", "note": "Brazil's official Carnaval campaign. Respect it." },
+        { "en": "Party lover / reveler", "pt": "Folião", "say": "foh-lee-OWNG" }
+      ]
+    }
+  ]
+}

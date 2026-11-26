@@ -1,0 +1,972 @@
+{
+ "version": 1,
+ "lang": "en",
+ "pronunciation_key": "English-friendly respelling. CAPS = stressed syllable. 'zh' = the s in 'pleasure'. 'ng' at the end = nasal, barely said. 'jee'/'chee' = how Brazilians (Rio, São Paulo) say 'de'/'te'. 'h' at the start often = the Brazilian 'r' (like a soft English h).",
+ "topics": [
+  {
+   "id": "basics",
+   "en": "Basics",
+   "pt": "Essenciais",
+   "free": true,
+   "say": [
+    {
+     "en": "Hi!",
+     "pt": "Olá! / Oi!",
+     "say": "oh-LAH / oy"
+    },
+    {
+     "en": "Good morning.",
+     "pt": "Bom dia.",
+     "say": "bohng JEE-ah"
+    },
+    {
+     "en": "Good afternoon.",
+     "pt": "Boa tarde.",
+     "say": "BOH-ah TAR-jee"
+    },
+    {
+     "en": "Good evening / Good night.",
+     "pt": "Boa noite.",
+     "say": "BOH-ah NOY-chee"
+    },
+    {
+     "en": "Thank you.",
+     "pt": "Obrigado. / Obrigada.",
+     "say": "oh-bree-GAH-doo / oh-bree-GAH-dah",
+     "note": "Men say obrigado, women say obrigada."
+    },
+    {
+     "en": "Please.",
+     "pt": "Por favor.",
+     "say": "por fah-VOR"
+    },
+    {
+     "en": "Excuse me.",
+     "pt": "Com licença.",
+     "say": "kohng lee-SEN-sah",
+     "note": "To pass through or get attention politely."
+    },
+    {
+     "en": "Sorry!",
+     "pt": "Desculpa!",
+     "say": "jees-KOOL-pah"
+    },
+    {
+     "en": "Yes. / No.",
+     "pt": "Sim. / Não.",
+     "say": "seeng / nowng"
+    },
+    {
+     "en": "Do you speak English?",
+     "pt": "Você fala inglês?",
+     "say": "voh-SEH FAH-lah een-GLAYS"
+    },
+    {
+     "en": "I don't understand.",
+     "pt": "Não entendi.",
+     "say": "nowng en-ten-JEE"
+    },
+    {
+     "en": "Can you speak slowly?",
+     "pt": "Pode falar mais devagar?",
+     "say": "POH-jee fah-LAR mys jee-vah-GAR"
+    },
+    {
+     "en": "How much is it?",
+     "pt": "Quanto custa?",
+     "say": "KWAN-too KOOS-tah"
+    },
+    {
+     "en": "Where is the bathroom?",
+     "pt": "Onde fica o banheiro?",
+     "say": "OHN-jee FEE-kah oo bah-NYAY-roo"
+    },
+    {
+     "en": "My name is…",
+     "pt": "Meu nome é…",
+     "say": "MEH-oo NOH-mee eh"
+    }
+   ],
+   "hear": [
+    {
+     "en": "How are you? (answer: Tudo bem!)",
+     "pt": "Tudo bem?",
+     "say": "TOO-doo bayng"
+    },
+    {
+     "en": "Where are you from?",
+     "pt": "De onde você é?",
+     "say": "jee OHN-jee voh-SEH eh"
+    },
+    {
+     "en": "Do you speak Portuguese?",
+     "pt": "Fala português?",
+     "say": "FAH-lah por-too-GAYS"
+    },
+    {
+     "en": "How can I help you?",
+     "pt": "Pois não?",
+     "say": "poys nowng",
+     "note": "Sounds like 'no', but it means 'yes, how can I help?'"
+    },
+    {
+     "en": "Cool! / All good!",
+     "pt": "Beleza!",
+     "say": "beh-LEH-zah"
+    }
+   ]
+  },
+  {
+   "id": "airport",
+   "en": "Airport",
+   "pt": "Aeroporto",
+   "free": true,
+   "say": [
+    {
+     "en": "Where is the baggage claim?",
+     "pt": "Onde fica a esteira de bagagem?",
+     "say": "OHN-jee FEE-kah ah es-TAY-rah jee bah-GAH-zhayng"
+    },
+    {
+     "en": "My bag didn't arrive.",
+     "pt": "Minha mala não chegou.",
+     "say": "MEE-nyah MAH-lah nowng sheh-GOH"
+    },
+    {
+     "en": "I'm here on vacation.",
+     "pt": "Estou aqui de férias.",
+     "say": "es-TOH ah-KEE jee FEH-ree-ahs"
+    },
+    {
+     "en": "I'm staying for ten days.",
+     "pt": "Vou ficar dez dias.",
+     "say": "voh fee-KAR dehs JEE-ahs"
+    },
+    {
+     "en": "I'm staying at a hotel in Copacabana.",
+     "pt": "Vou ficar num hotel em Copacabana.",
+     "say": "voh fee-KAR noong oh-TEL ayng koh-pah-kah-BAH-nah"
+    },
+    {
+     "en": "Where can I get a taxi?",
+     "pt": "Onde pego um táxi?",
+     "say": "OHN-jee PEH-goo oong TAK-see"
+    },
+    {
+     "en": "Where can I exchange money?",
+     "pt": "Onde posso trocar dinheiro?",
+     "say": "OHN-jee POH-soo troh-KAR jee-NYAY-roo"
+    },
+    {
+     "en": "Where can I buy a phone SIM card?",
+     "pt": "Onde compro um chip de celular?",
+     "say": "OHN-jee KOHN-proo oong SHEE-pee jee seh-loo-LAR"
+    },
+    {
+     "en": "Is there Wi-Fi here?",
+     "pt": "Tem wi-fi aqui?",
+     "say": "tayng wy-FY ah-KEE"
+    },
+    {
+     "en": "Where is gate twelve?",
+     "pt": "Onde fica o portão doze?",
+     "say": "OHN-jee FEE-kah oo por-TOWNG DOH-zee"
+    },
+    {
+     "en": "My flight was canceled.",
+     "pt": "Meu voo foi cancelado.",
+     "say": "MEH-oo VOH-oo foy kan-seh-LAH-doo"
+    }
+   ],
+   "hear": [
+    {
+     "en": "Passport, please.",
+     "pt": "Passaporte, por favor.",
+     "say": "pah-sah-POR-chee, por fah-VOR"
+    },
+    {
+     "en": "What's the purpose of your trip?",
+     "pt": "Qual o motivo da viagem?",
+     "say": "kwow oo moh-CHEE-voo dah vee-AH-zhayng"
+    },
+    {
+     "en": "How long will you stay?",
+     "pt": "Quanto tempo vai ficar?",
+     "say": "KWAN-too TEM-poo vy fee-KAR"
+    },
+    {
+     "en": "Anything to declare?",
+     "pt": "Algo a declarar?",
+     "say": "OW-goo ah deh-klah-RAR"
+    },
+    {
+     "en": "Window or aisle?",
+     "pt": "Janela ou corredor?",
+     "say": "zhah-NEH-lah oh koh-heh-DOR"
+    },
+    {
+     "en": "Boarding is at gate…",
+     "pt": "O embarque é no portão…",
+     "say": "oo em-BAR-kee eh noo por-TOWNG"
+    }
+   ]
+  },
+  {
+   "id": "taxi",
+   "en": "Taxi & Uber",
+   "pt": "Táxi",
+   "free": true,
+   "say": [
+    {
+     "en": "To this address, please.",
+     "pt": "Para este endereço, por favor.",
+     "say": "PAH-rah ES-chee en-deh-REH-soo, por fah-VOR"
+    },
+    {
+     "en": "To the airport, please.",
+     "pt": "Pro aeroporto, por favor.",
+     "say": "proo ah-eh-roh-POR-too, por fah-VOR"
+    },
+    {
+     "en": "How much to Copacabana?",
+     "pt": "Quanto fica até Copacabana?",
+     "say": "KWAN-too FEE-kah ah-TEH koh-pah-kah-BAH-nah"
+    },
+    {
+     "en": "Can you turn on the meter?",
+     "pt": "Pode ligar o taxímetro?",
+     "say": "POH-jee lee-GAR oo tak-SEE-meh-troo"
+    },
+    {
+     "en": "I'm the one who called the Uber.",
+     "pt": "Fui eu que chamei o Uber.",
+     "say": "fwee EH-oo kee shah-MAY oo OO-ber"
+    },
+    {
+     "en": "Can you turn on the A/C?",
+     "pt": "Pode ligar o ar?",
+     "say": "POH-jee lee-GAR oo ar"
+    },
+    {
+     "en": "Turn left. / Turn right.",
+     "pt": "À esquerda. / À direita.",
+     "say": "ah es-KEHR-dah / ah jee-RAY-tah"
+    },
+    {
+     "en": "Straight ahead.",
+     "pt": "Em frente.",
+     "say": "ayng FREN-chee"
+    },
+    {
+     "en": "You can stop here.",
+     "pt": "Pode parar aqui.",
+     "say": "POH-jee pah-RAR ah-KEE"
+    },
+    {
+     "en": "Keep the change.",
+     "pt": "Pode ficar com o troco.",
+     "say": "POH-jee fee-KAR kohng oo TROH-koo"
+    }
+   ],
+   "hear": [
+    {
+     "en": "Where to?",
+     "pt": "Pra onde?",
+     "say": "prah OHN-jee"
+    },
+    {
+     "en": "What's your name? (Uber check)",
+     "pt": "Qual o seu nome?",
+     "say": "kwow oo SEH-oo NOH-mee"
+    },
+    {
+     "en": "There's a lot of traffic now.",
+     "pt": "Tá com muito trânsito agora.",
+     "say": "tah kohng MWEEN-too TRAN-zee-too ah-GOH-rah"
+    },
+    {
+     "en": "Pix or cash?",
+     "pt": "Pix ou dinheiro?",
+     "say": "peeks oh jee-NYAY-roo"
+    },
+    {
+     "en": "Please put on your seatbelt.",
+     "pt": "Coloca o cinto, por favor.",
+     "say": "koh-LOH-kah oo SEEN-too"
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "en": "Hotel",
+   "pt": "Hotel",
+   "free": true,
+   "say": [
+    {
+     "en": "I have a reservation.",
+     "pt": "Tenho uma reserva.",
+     "say": "TEH-nyoo OO-mah heh-ZEHR-vah"
+    },
+    {
+     "en": "It's under the name…",
+     "pt": "Está no nome de…",
+     "say": "es-TAH noo NOH-mee jee"
+    },
+    {
+     "en": "What time is breakfast?",
+     "pt": "Que horas é o café da manhã?",
+     "say": "kee OH-rahs eh oo kah-FEH dah mah-NYAH"
+    },
+    {
+     "en": "What's the Wi-Fi password?",
+     "pt": "Qual é a senha do wi-fi?",
+     "say": "kwow eh ah SEH-nyah doo wy-FY"
+    },
+    {
+     "en": "Can I leave my bags here?",
+     "pt": "Posso deixar minhas malas aqui?",
+     "say": "POH-soo day-SHAR MEE-nyahs MAH-lahs ah-KEE"
+    },
+    {
+     "en": "The A/C isn't working.",
+     "pt": "O ar não está funcionando.",
+     "say": "oo ar nowng es-TAH foon-syoh-NAN-doo"
+    },
+    {
+     "en": "Could I have more towels?",
+     "pt": "Pode me trazer mais toalhas?",
+     "say": "POH-jee mee trah-ZEHR mys toh-AH-lyahs"
+    },
+    {
+     "en": "What time is check-out?",
+     "pt": "Que horas é o check-out?",
+     "say": "kee OH-rahs eh oo sheh-KOW-chee"
+    },
+    {
+     "en": "Can you call a taxi for me?",
+     "pt": "Pode chamar um táxi pra mim?",
+     "say": "POH-jee shah-MAR oong TAK-see prah meeng"
+    },
+    {
+     "en": "Is it safe to walk around here at night?",
+     "pt": "É seguro andar por aqui à noite?",
+     "say": "eh seh-GOO-roo an-DAR por ah-KEE ah NOY-chee"
+    }
+   ],
+   "hear": [
+    {
+     "en": "Your passport, please.",
+     "pt": "Seu passaporte, por favor.",
+     "say": "SEH-oo pah-sah-POR-chee"
+    },
+    {
+     "en": "Breakfast is from 6 to 10.",
+     "pt": "O café é das seis às dez.",
+     "say": "oo kah-FEH eh dahs SAYS ahs DEHS"
+    },
+    {
+     "en": "Your room is on the fifth floor.",
+     "pt": "Seu quarto é no quinto andar.",
+     "say": "SEH-oo KWAR-too eh noo KEEN-too an-DAR"
+    },
+    {
+     "en": "Check-out is at noon.",
+     "pt": "O check-out é ao meio-dia.",
+     "say": "oo sheh-KOW-chee eh ow MAY-oo JEE-ah"
+    },
+    {
+     "en": "Do you need anything else?",
+     "pt": "Precisa de mais alguma coisa?",
+     "say": "preh-SEE-zah jee mys ow-GOO-mah KOY-zah"
+    }
+   ]
+  },
+  {
+   "id": "restaurant",
+   "en": "Restaurant",
+   "pt": "Restaurante",
+   "free": true,
+   "say": [
+    {
+     "en": "A table for two, please.",
+     "pt": "Uma mesa para dois, por favor.",
+     "say": "OO-mah MEH-zah PAH-rah DOYS, por fah-VOR"
+    },
+    {
+     "en": "Can I see the menu?",
+     "pt": "Posso ver o cardápio?",
+     "say": "POH-soo vehr oo kar-DAH-pyoo"
+    },
+    {
+     "en": "What do you recommend?",
+     "pt": "O que você recomenda?",
+     "say": "oo kee voh-SEH heh-koh-MEN-dah"
+    },
+    {
+     "en": "I'll have this one.",
+     "pt": "Vou querer esse.",
+     "say": "voh keh-REHR EH-see",
+     "note": "Point at the menu while you say it."
+    },
+    {
+     "en": "A still water, please.",
+     "pt": "Uma água sem gás, por favor.",
+     "say": "OO-mah AH-gwah sayng GAHS"
+    },
+    {
+     "en": "No ice, please.",
+     "pt": "Sem gelo, por favor.",
+     "say": "sayng ZHEH-loo, por fah-VOR"
+    },
+    {
+     "en": "Is it spicy?",
+     "pt": "É apimentado?",
+     "say": "eh ah-pee-men-TAH-doo"
+    },
+    {
+     "en": "I'm vegetarian.",
+     "pt": "Sou vegetariano. / Sou vegetariana.",
+     "say": "soh veh-zheh-tah-ree-AH-noo / -nah"
+    },
+    {
+     "en": "I'm allergic to peanuts.",
+     "pt": "Sou alérgico a amendoim.",
+     "say": "soh ah-LEHR-zhee-koo ah ah-men-doo-EENG"
+    },
+    {
+     "en": "It was delicious!",
+     "pt": "Estava uma delícia!",
+     "say": "es-TAH-vah OO-mah deh-LEE-syah"
+    },
+    {
+     "en": "The check, please.",
+     "pt": "A conta, por favor.",
+     "say": "ah KOHN-tah, por fah-VOR"
+    },
+    {
+     "en": "Can I pay by card?",
+     "pt": "Posso pagar no cartão?",
+     "say": "POH-soo pah-GAR noo kar-TOWNG"
+    }
+   ],
+   "hear": [
+    {
+     "en": "Anything else?",
+     "pt": "Mais alguma coisa?",
+     "say": "mys ow-GOO-mah KOY-zah"
+    },
+    {
+     "en": "Still or sparkling?",
+     "pt": "Com gás ou sem gás?",
+     "say": "kohng GAHS oh sayng GAHS"
+    },
+    {
+     "en": "Can I add the 10% service?",
+     "pt": "Posso incluir os dez por cento?",
+     "say": "POH-soo een-kloo-EER oos DEHS por SEN-too",
+     "note": "Tipping 10% is normal and optional. It's added to the bill."
+    },
+    {
+     "en": "Debit or credit?",
+     "pt": "Débito ou crédito?",
+     "say": "DEH-bee-too oh KREH-jee-too"
+    },
+    {
+     "en": "For here or to go?",
+     "pt": "É pra comer aqui ou pra levar?",
+     "say": "eh prah koh-MEHR ah-KEE oh prah leh-VAR"
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "en": "Bar",
+   "pt": "Boteco",
+   "free": true,
+   "say": [
+    {
+     "en": "A really cold beer, please.",
+     "pt": "Uma cerveja bem gelada, por favor.",
+     "say": "OO-mah sehr-VEH-zhah bayng zheh-LAH-dah"
+    },
+    {
+     "en": "Do you have draft beer?",
+     "pt": "Tem chope?",
+     "say": "tayng SHOH-pee"
+    },
+    {
+     "en": "One caipirinha, please.",
+     "pt": "Uma caipirinha, por favor.",
+     "say": "OO-mah ky-pee-REE-nyah, por fah-VOR"
+    },
+    {
+     "en": "Less sugar, please.",
+     "pt": "Com menos açúcar, por favor.",
+     "say": "kohng MEH-noos ah-SOO-kar"
+    },
+    {
+     "en": "Another one!",
+     "pt": "Mais uma!",
+     "say": "mys OO-mah"
+    },
+    {
+     "en": "Cheers!",
+     "pt": "Saúde!",
+     "say": "sah-OO-jee"
+    },
+    {
+     "en": "Do you have any bar snacks?",
+     "pt": "Tem alguma porção?",
+     "say": "tayng ow-GOO-mah por-SOWNG"
+    },
+    {
+     "en": "Can we split the bill?",
+     "pt": "Dá pra dividir a conta?",
+     "say": "dah prah jee-vee-JEER ah KOHN-tah"
+    },
+    {
+     "en": "What time do you close?",
+     "pt": "Que horas vocês fecham?",
+     "say": "kee OH-rahs voh-SEHS FEH-showng"
+    }
+   ],
+   "hear": [
+    {
+     "en": "Bottle or can?",
+     "pt": "Garrafa ou lata?",
+     "say": "gah-HAH-fah oh LAH-tah"
+    },
+    {
+     "en": "Want something to snack on?",
+     "pt": "Vai querer petisco?",
+     "say": "vy keh-REHR peh-CHEES-koo"
+    },
+    {
+     "en": "One last round?",
+     "pt": "A saideira?",
+     "say": "ah sah-ee-DAY-rah"
+    },
+    {
+     "en": "We're closing!",
+     "pt": "Tá fechando!",
+     "say": "tah feh-SHAN-doo"
+    }
+   ]
+  },
+  {
+   "id": "beach",
+   "en": "Beach",
+   "pt": "Praia",
+   "free": true,
+   "say": [
+    {
+     "en": "How much for a chair and umbrella?",
+     "pt": "Quanto é a cadeira e o guarda-sol?",
+     "say": "KWAN-too eh ah kah-DAY-rah ee oo GWAR-dah-SOHL"
+    },
+    {
+     "en": "A coconut water, please.",
+     "pt": "Uma água de coco, por favor.",
+     "say": "OO-mah AH-gwah jee KOH-koo"
+    },
+    {
+     "en": "Can you watch my things?",
+     "pt": "Pode olhar minhas coisas?",
+     "say": "POH-jee oh-LYAR MEE-nyahs KOY-zahs"
+    },
+    {
+     "en": "Is it safe to swim here?",
+     "pt": "Dá pra nadar aqui?",
+     "say": "dah prah nah-DAR ah-KEE"
+    },
+    {
+     "en": "Do you have sunscreen?",
+     "pt": "Tem protetor solar?",
+     "say": "tayng proh-teh-TOR soh-LAR"
+    },
+    {
+     "en": "Where can I rent a surfboard?",
+     "pt": "Onde alugo uma prancha?",
+     "say": "OHN-jee ah-LOO-goo OO-mah PRAN-shah"
+    },
+    {
+     "en": "How much is the açaí?",
+     "pt": "Quanto é o açaí?",
+     "say": "KWAN-too eh oo ah-sah-EE"
+    },
+    {
+     "en": "What time is sunset?",
+     "pt": "Que horas é o pôr do sol?",
+     "say": "kee OH-rahs eh oo POR doo SOHL"
+    }
+   ],
+   "hear": [
+    {
+     "en": "Mate tea! (beach vendor)",
+     "pt": "Olha o mate!",
+     "say": "OH-lyah oo MAH-chee"
+    },
+    {
+     "en": "Want a chair?",
+     "pt": "Vai querer cadeira?",
+     "say": "vy keh-REHR kah-DAY-rah"
+    },
+    {
+     "en": "Watch out for the current.",
+     "pt": "Cuidado com a correnteza.",
+     "say": "kwee-DAH-doo kohng ah koh-hen-TEH-zah"
+    },
+    {
+     "en": "Red flag: don't go in.",
+     "pt": "Bandeira vermelha: não pode entrar.",
+     "say": "ban-DAY-rah vehr-MEH-lyah: nowng POH-jee en-TRAR"
+    },
+    {
+     "en": "Keep an eye on your things.",
+     "pt": "Fica de olho nas suas coisas.",
+     "say": "FEE-kah jee OH-lyoo nahs SOO-ahs KOY-zahs"
+    }
+   ]
+  },
+  {
+   "id": "sightseeing",
+   "en": "Sightseeing",
+   "pt": "Passeios",
+   "free": true,
+   "say": [
+    {
+     "en": "Where do I buy tickets?",
+     "pt": "Onde compro o ingresso?",
+     "say": "OHN-jee KOHN-proo oo een-GREH-soo"
+    },
+    {
+     "en": "Two tickets, please.",
+     "pt": "Dois ingressos, por favor.",
+     "say": "doys een-GREH-soos, por fah-VOR"
+    },
+    {
+     "en": "Is there a half-price ticket?",
+     "pt": "Tem meia-entrada?",
+     "say": "tayng MAY-ah en-TRAH-dah",
+     "note": "Many places give half price to students and people over 60. Always ask."
+    },
+    {
+     "en": "What time does the next train leave?",
+     "pt": "Que horas sai o próximo trem?",
+     "say": "kee OH-rahs sy oo PROH-see-moo trayng"
+    },
+    {
+     "en": "What time does it open? / close?",
+     "pt": "Que horas abre? / Que horas fecha?",
+     "say": "kee OH-rahs AH-bree / kee OH-rahs FEH-shah"
+    },
+    {
+     "en": "How do I get to Christ the Redeemer?",
+     "pt": "Como chego no Cristo Redentor?",
+     "say": "KOH-moo SHEH-goo noo KREES-too heh-den-TOR"
+    },
+    {
+     "en": "How do I get to Sugarloaf Mountain?",
+     "pt": "Como chego no Pão de Açúcar?",
+     "say": "KOH-moo SHEH-goo noo POWNG jee ah-SOO-kar"
+    },
+    {
+     "en": "Is it far? Can I walk there?",
+     "pt": "É longe? Dá pra ir a pé?",
+     "say": "eh LOHN-zhee? dah prah eer ah PEH"
+    },
+    {
+     "en": "Is there a tour in English?",
+     "pt": "Tem passeio em inglês?",
+     "say": "tayng pah-SAY-oo ayng een-GLAYS"
+    },
+    {
+     "en": "Where does the tour start?",
+     "pt": "Onde começa o passeio?",
+     "say": "OHN-jee koh-MEH-sah oo pah-SAY-oo"
+    },
+    {
+     "en": "Can you take a photo of us?",
+     "pt": "Pode tirar uma foto da gente?",
+     "say": "POH-jee chee-RAR OO-mah FOH-too dah ZHEN-chee"
+    },
+    {
+     "en": "Can I take photos here?",
+     "pt": "Posso tirar foto aqui?",
+     "say": "POH-soo chee-RAR FOH-too ah-KEE"
+    },
+    {
+     "en": "What a beautiful view!",
+     "pt": "Que vista linda!",
+     "say": "kee VEES-tah LEEN-dah"
+    }
+   ],
+   "hear": [
+    {
+     "en": "Full price or half price?",
+     "pt": "Inteira ou meia?",
+     "say": "een-TAY-rah oh MAY-ah"
+    },
+    {
+     "en": "Tickets are sold out.",
+     "pt": "Os ingressos estão esgotados.",
+     "say": "oos een-GREH-soos es-TOWNG ez-goh-TAH-doos"
+    },
+    {
+     "en": "The line is long.",
+     "pt": "A fila está grande.",
+     "say": "ah FEE-lah es-TAH GRAN-jee"
+    },
+    {
+     "en": "The next train leaves in twenty minutes.",
+     "pt": "O próximo trem sai em vinte minutos.",
+     "say": "oo PROH-see-moo trayng sy ayng VEEN-chee mee-NOO-toos"
+    },
+    {
+     "en": "No flash, please.",
+     "pt": "Não pode usar flash.",
+     "say": "nowng POH-jee oo-ZAR flehsh"
+    },
+    {
+     "en": "Meet me here at three.",
+     "pt": "Encontro vocês aqui às três.",
+     "say": "en-KOHN-troo voh-SEHS ah-KEE ahs TRAYS"
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "en": "Market",
+   "pt": "Mercado",
+   "free": true,
+   "say": [
+    {
+     "en": "How much is this?",
+     "pt": "Quanto custa isso?",
+     "say": "KWAN-too KOOS-tah EE-soo"
+    },
+    {
+     "en": "Where is the water?",
+     "pt": "Onde fica a água?",
+     "say": "OHN-jee FEE-kah ah AH-gwah"
+    },
+    {
+     "en": "I'm just looking, thanks.",
+     "pt": "Só olhando, obrigado.",
+     "say": "soh oh-LYAN-doo, oh-bree-GAH-doo"
+    },
+    {
+     "en": "That's too expensive.",
+     "pt": "Tá muito caro.",
+     "say": "tah MWEEN-too KAH-roo"
+    },
+    {
+     "en": "Can you give me a discount?",
+     "pt": "Faz um desconto?",
+     "say": "fahs oong jees-KOHN-too"
+    },
+    {
+     "en": "Do you have it in a smaller / bigger size?",
+     "pt": "Tem menor? / Tem maior?",
+     "say": "tayng meh-NOR / tayng my-OR"
+    },
+    {
+     "en": "I'll take it.",
+     "pt": "Vou levar.",
+     "say": "voh leh-VAR"
+    },
+    {
+     "en": "Can I have a bag?",
+     "pt": "Me dá uma sacola?",
+     "say": "mee DAH OO-mah sah-KOH-lah"
+    }
+   ],
+   "hear": [
+    {
+     "en": "Your tax number on the receipt? (say: não, obrigado)",
+     "pt": "CPF na nota?",
+     "say": "seh-peh-EH-fee nah NOH-tah",
+     "note": "Only Brazilians have a CPF. Just say no."
+    },
+    {
+     "en": "Do you need a bag?",
+     "pt": "Precisa de sacola?",
+     "say": "preh-SEE-zah jee sah-KOH-lah"
+    },
+    {
+     "en": "Insert your card.",
+     "pt": "Pode inserir o cartão.",
+     "say": "POH-jee een-seh-REER oo kar-TOWNG"
+    },
+    {
+     "en": "Your PIN, please.",
+     "pt": "A senha, por favor.",
+     "say": "ah SEH-nyah"
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "en": "Money & Pix",
+   "pt": "Dinheiro",
+   "free": true,
+   "say": [
+    {
+     "en": "Do you take cards?",
+     "pt": "Aceita cartão?",
+     "say": "ah-SAY-tah kar-TOWNG"
+    },
+    {
+     "en": "Credit, please.",
+     "pt": "Crédito, por favor.",
+     "say": "KREH-jee-too, por fah-VOR"
+    },
+    {
+     "en": "I don't have Pix. Can I pay by card?",
+     "pt": "Não tenho Pix. Posso pagar no cartão?",
+     "say": "nowng TEH-nyoo peeks. POH-soo pah-GAR noo kar-TOWNG",
+     "note": "Pix is Brazil's instant bank transfer. Almost everyone uses it."
+    },
+    {
+     "en": "Can I pay contactless?",
+     "pt": "Posso pagar por aproximação?",
+     "say": "POH-soo pah-GAR por ah-proh-see-mah-SOWNG"
+    },
+    {
+     "en": "Where is an ATM?",
+     "pt": "Onde tem um caixa eletrônico?",
+     "say": "OHN-jee tayng oong KY-shah eh-leh-TROH-nee-koo"
+    },
+    {
+     "en": "Do you have change?",
+     "pt": "Tem troco?",
+     "say": "tayng TROH-koo"
+    },
+    {
+     "en": "Can I pay in dollars?",
+     "pt": "Posso pagar em dólar?",
+     "say": "POH-soo pah-GAR ayng DOH-lar"
+    },
+    {
+     "en": "How much is it in total?",
+     "pt": "Quanto deu?",
+     "say": "KWAN-too DEH-oo"
+    }
+   ],
+   "hear": [
+    {
+     "en": "Tap your card.",
+     "pt": "Aproxima o cartão.",
+     "say": "ah-proh-SEE-mah oo kar-TOWNG"
+    },
+    {
+     "en": "Can you pay by Pix?",
+     "pt": "Faz um Pix?",
+     "say": "fahs oong peeks"
+    },
+    {
+     "en": "One payment or installments?",
+     "pt": "À vista ou parcelado?",
+     "say": "ah VEES-tah oh par-seh-LAH-doo",
+     "note": "Say 'à vista' (one payment)."
+    },
+    {
+     "en": "I don't have change.",
+     "pt": "Não tenho troco.",
+     "say": "nowng TEH-nyoo TROH-koo"
+    },
+    {
+     "en": "That's twenty reais.",
+     "pt": "Deu vinte reais.",
+     "say": "DEH-oo VEEN-chee heh-AYS"
+    }
+   ]
+  },
+  {
+   "id": "help",
+   "en": "Help!",
+   "pt": "Socorro",
+   "free": true,
+   "info": "Emergency numbers in Brazil: 190 police · 192 ambulance (SAMU) · 193 fire department.",
+   "say": [
+    {
+     "en": "Help!",
+     "pt": "Socorro!",
+     "say": "soh-KOH-hoo"
+    },
+    {
+     "en": "Call the police!",
+     "pt": "Chama a polícia!",
+     "say": "SHAH-mah ah poh-LEE-syah"
+    },
+    {
+     "en": "Call an ambulance!",
+     "pt": "Chama uma ambulância!",
+     "say": "SHAH-mah OO-mah am-boo-LAN-syah"
+    },
+    {
+     "en": "I need a doctor.",
+     "pt": "Preciso de um médico.",
+     "say": "preh-SEE-zoo jee oong MEH-jee-koo"
+    },
+    {
+     "en": "Where is the nearest pharmacy?",
+     "pt": "Onde tem uma farmácia aqui perto?",
+     "say": "OHN-jee tayng OO-mah far-MAH-syah ah-KEE PEHR-too"
+    },
+    {
+     "en": "It hurts here.",
+     "pt": "Dói aqui.",
+     "say": "doy ah-KEE"
+    },
+    {
+     "en": "I'm allergic to…",
+     "pt": "Sou alérgico a…",
+     "say": "soh ah-LEHR-zhee-koo ah"
+    },
+    {
+     "en": "I'm lost.",
+     "pt": "Estou perdido. / Estou perdida.",
+     "say": "es-TOH pehr-JEE-doo / -dah"
+    },
+    {
+     "en": "I lost my passport.",
+     "pt": "Perdi meu passaporte.",
+     "say": "pehr-JEE MEH-oo pah-sah-POR-chee"
+    },
+    {
+     "en": "My phone was stolen.",
+     "pt": "Roubaram meu celular.",
+     "say": "hoh-BAH-rowng MEH-oo seh-loo-LAR"
+    }
+   ],
+   "hear": [
+    {
+     "en": "What happened?",
+     "pt": "O que aconteceu?",
+     "say": "oo kee ah-kohn-teh-SEH-oo"
+    },
+    {
+     "en": "Where does it hurt?",
+     "pt": "Onde dói?",
+     "say": "OHN-jee doy"
+    },
+    {
+     "en": "Do you have travel insurance?",
+     "pt": "Tem seguro viagem?",
+     "say": "tayng seh-GOO-roo vee-AH-zhayng"
+    },
+    {
+     "en": "Stay calm.",
+     "pt": "Fica calmo.",
+     "say": "FEE-kah KOW-moo"
+    },
+    {
+     "en": "You need to file a police report.",
+     "pt": "Precisa fazer um boletim de ocorrência.",
+     "say": "preh-SEE-zah fah-ZEHR oong boh-leh-CHEENG jee oh-koh-HEN-syah"
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 /* Pocket Portuguese - service worker. Suba CACHE a cada mudanca. */
-const CACHE = 'pp-v6';
+const CACHE = 'pp-v7';
 const SHELL = ['./', 'index.html', 'manifest.json', 'css/app.css', 'js/config.js', 'js/access.js', 'js/app.js',
   'data/places.json', 'data/packs.json', 'data/audio.json',
   'fonts/bricolage-700.woff2', 'fonts/bricolage-800.woff2', 'fonts/inter-400.woff2', 'fonts/inter-500.woff2', 'fonts/inter-600.woff2', 'fonts/inter-700.woff2',

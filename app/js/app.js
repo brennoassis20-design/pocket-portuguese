@@ -102,7 +102,7 @@
       '</div><div class="cb">' + btns + '</div></article>';
   }
   function nav(cur) {
-    var items = [['#/', 'Places', P.grid, 'places'], ['#/show', 'Show it', P.expand, 'show'], ['#/saved', 'Saved', P.mark, 'saved'], ['#/me', 'Me', P.me, 'me']];
+    var items = [['#/', 'Places', P.grid, 'places'], ['#/show', 'Show it', P.expand, 'show'], ['#/saved', 'Saved', P.mark, 'saved'], ['#/me', 'Profile', P.me, 'me']];
     return '<nav class="nav" aria-label="Main">' + items.map(function (i) {
       return '<a href="' + i[0] + '"' + (cur === i[3] ? ' aria-current="page"' : '') + '>' + svg(i[2], { s: 24, stroke: 'currentColor' }) + i[1] + '</a>';
     }).join('') + '</nav>';
@@ -139,9 +139,9 @@
       return '<a class="pack ' + m.cls + (open ? ' open' : '') + '" href="' + (open ? '#/t/' + p.id : '#/offer/' + p.id) + '"><span class="h"><span>' + m.h + '</span>' + svg(ic, { s: 18, w: 2.2, stroke: dark ? '#FFC23D' : '#10231F' }) + '</span><span class="tag">' + (open ? 'Open' : 'Unlock · ' + usd(CFG.PRICES[p.id])) + '</span></a>';
     }).join('');
     var gc = ENT.complete ? '<span class="gc done">' + svg(P.tick, { s: 14, w: 3, stroke: '#0B5D4E' }) + 'Complete</span>' : '<a class="gc" href="#/offer/complete">' + svg(P.star, { s: 14, fill: '#FFC23D', stroke: 'none' }) + 'Go Complete</a>';
-    return '<main class="screen has-nav"><div class="top"><div class="hello">' + logo('#0B5D4E', '#FFC23D', 30) + '<b>Olá!</b></div>' + gc + '</div>' +
+    return '<main class="screen has-nav"><div class="top"><div class="hello">' + logo('#0B5D4E', '#FFC23D', 30) + '<b>Olá' + (firstName() ? ', ' + esc(firstName()) : '') + '!</b></div>' + gc + '</div>' +
       '<a class="trip waves sm" href="#/me" aria-label="Edit your trip"><div><div class="eyebrow">Your trip</div><h2>' + esc(dest) + '</h2><small>' + offline + '</small></div><div class="days">' + box + '</div></a>' +
-      '<label class="search" for="q">' + svg(P.search, { s: 20, stroke: '#4A5A55' }) + '<input id="q" type="search" placeholder="How do I say…" aria-label="Search a phrase" autocomplete="off" autocorrect="off" spellcheck="false"></label>' +
+      vInstallBanner() + '<label class="search" for="q">' + svg(P.search, { s: 20, stroke: '#4A5A55' }) + '<input id="q" type="search" placeholder="How do I say…" aria-label="Search a phrase" autocomplete="off" autocorrect="off" spellcheck="false"></label>' +
       '<div id="home-body"><div class="sec"><h3>Where are you?</h3><span>' + D.free.length + ' places</span></div><div class="grid">' + tiles + '</div>' +
       '<div class="sec" style="margin-top:14px"><h3>Extra packs</h3></div><div class="packs">' + packs + '</div></div><div id="results" hidden></div>' + nav('places') + '</main>';
   }
@@ -223,17 +223,43 @@
       : '<div class="empty"><b>Nothing saved yet</b>Tap the bookmark on any phrase to keep it here, ready to show.</div>';
     return '<main class="screen has-nav"><h1 class="h1">Saved</h1><p class="sub">' + sk.length + ' phrase' + (sk.length === 1 ? '' : 's') + ' · works offline</p>' + body + nav('saved') + '</main>';
   }
+  function getPhoto() { try { return localStorage.getItem('pp_photo') || ''; } catch (e) { return ''; } }
+  function firstName() { return String(S.name || '').trim().split(/\s+/)[0] || ''; }
+  function avatar(sz) {
+    var ph = getPhoto(), nm = firstName(), st = 'width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * .46) + 'px';
+    if (ph) return '<span class="avatar" style="' + st + '"><img src="' + esc(ph) + '" alt="Your photo"></span>';
+    return '<span class="avatar" style="' + st + '" aria-hidden="true">' + (nm ? esc(nm.charAt(0).toUpperCase()) : 'oi') + '</span>';
+  }
+  function resizePhoto(file, cb) {
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function () {
+      try {
+        var side = Math.min(im.naturalWidth, im.naturalHeight), cv = document.createElement('canvas'); cv.width = cv.height = 256;
+        cv.getContext('2d').drawImage(im, (im.naturalWidth - side) / 2, (im.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+        cb(cv.toDataURL('image/jpeg', 0.8));
+      } catch (e) { cb(''); }
+      URL.revokeObjectURL(url);
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); cb(''); };
+    im.src = url;
+  }
   function vMe() {
-    var rows = [['rio-slang', 'Rio Slang'], ['love-family', 'Love & Family'], ['carnaval', 'Carnaval & Nightlife'], ['complete', 'Complete']].map(function (r) {
-      return '<div class="st"><span>' + esc(r[1]) + '</span>' + (ENT[r[0]] ? '<b>Unlocked</b>' : '<i>Locked</i>') + '</div>'; }).join('');
-    return '<main class="screen has-nav"><h1 class="h1">Me</h1><p class="sub">Your trip and your settings.</p><div class="form">' +
+    var rows = '<div class="st"><span>Pocket Portuguese</span><b>Unlocked</b></div>' + [['rio-slang', 'Rio Slang'], ['love-family', 'Love & Family'], ['carnaval', 'Carnaval & Nightlife'], ['complete', 'Complete']].map(function (r) {
+      return '<div class="st"><span>' + esc(r[1]) + '</span>' + (ENT[r[0]] ? '<b>Unlocked</b>' : '<button class="getbtn" data-act="checkout" data-id="' + r[0] + '">Get · ' + usd(CFG.PRICES[r[0]]) + '</button>') + '</div>'; }).join('');
+    var mail = ACC.apiMode ? esc(ACC.userEmail() || '') : '';
+    return '<main class="screen has-nav"><h1 class="h1">Profile</h1><p class="sub">You and your settings.</p><div class="form">' +
+      '<div class="box pcard"><div class="prow">' + avatar(84) + '<div class="pbtns"><label class="btn pbtn" for="mphoto">' + (getPhoto() ? 'Change photo' : 'Add photo') + '</label>' + (getPhoto() ? '<button class="btn line pbtn" data-act="rmphoto">Remove photo</button>' : '') + '</div>' +
+      '<input id="mphoto" class="sr" type="file" accept="image/*"></div>' +
+      '<div class="fld"><label for="mname">Your name</label><input id="mname" class="inp light" type="text" maxlength="30" autocomplete="given-name" placeholder="Sarah" value="' + esc(S.name || '') + '"></div>' +
+      (mail ? '<div class="fld"><label for="mmail">E-mail</label><input id="mmail" class="inp light" type="email" value="' + mail + '" readonly></div>' : '') +
+      '<p class="tiny">Saved on this phone only.</p></div>' +
       '<div class="fld"><label for="mdest">Destination</label>' + destSelect('mdest', 'light', S.dest) + '</div>' +
       '<div class="fld"><label for="mdate">Landing date</label><input id="mdate" class="inp light" type="date" value="' + esc(S.date || '') + '"></div>' +
       '<div class="fld"><label id="rl">Audio speed</label><div class="seg" role="group" aria-labelledby="rl">' + [0.75, 1, 1.25].map(function (r) { return '<button data-act="rate" data-rate="' + r + '" aria-pressed="' + (S.rate === r) + '">' + r + '×</button>'; }).join('') + '</div></div>' +
       '<div class="box"><h2>My packs</h2>' + rows + '</div>' +
-      (ACC.apiMode ? '<div class="box"><h2>My account</h2><p>Signed in as <b>' + esc(ACC.userEmail() || 'your e-mail') + '</b>.</p><button class="btn" data-act="restore">Restore purchases</button><button class="btn line" data-act="signout">Sign out</button></div>'
+      (ACC.apiMode ? '<div class="box"><h2>Signing in</h2><p>No password needed — we email you a 6-digit code each time you sign in.</p><button class="btn" data-act="restore">Restore purchases</button><button class="btn line" data-act="signout">Sign out</button></div>'
         : '<div class="box"><h2>Restore purchases</h2><p>Bought a pack already? Enter the e-mail you used at checkout.</p><label class="sr" for="memail">E-mail</label><input id="memail" class="inp light" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(S.email || '') + '"><button class="btn" data-act="restore">Restore purchases</button></div>') +
-      '<div class="box"><h2>About</h2><p>Pocket Portuguese ' + esc(CFG.VERSION) + '. Brazil, from your pocket: the Portuguese you’ll actually say, sorted by place, with native audio. After the first open it works offline — add it to your Home Screen for the best experience.</p><button class="btn line" data-act="reset">Reset app data</button></div>' +
+      '<div class="box"><h2>About</h2><p>Pocket Portuguese ' + esc(CFG.VERSION) + '. Brazil, from your pocket: the Portuguese you’ll actually say, sorted by place, with native audio. After the first open it works offline — add it to your Home Screen for the best experience.</p>' + (isInstalled() ? '' : '<a class="btn line" href="#/install">Install on your phone</a>') + '<a class="btn line" href="mailto:' + esc(CFG.SUPPORT_EMAIL) + '?subject=Pocket%20Portuguese">Help: ' + esc(CFG.SUPPORT_EMAIL) + '</a><button class="btn line" data-act="reset">Reset app data</button></div>' +
       '</div>' + nav('me') + '</main>';
   }
   function flash() { var m = sessionStorage.getItem('pp_flash'); sessionStorage.removeItem('pp_flash'); return m || ''; }
@@ -245,7 +271,7 @@
     return authShell('<form class="wbottom" id="sform" novalidate><h1>Sign<br>in.</h1><p>Use the e-mail you bought with. We’ll send you a one-tap link — no password.</p>' +
       (m ? '<p class="notice" role="alert">' + esc(m) + '</p>' : '') +
       '<div class="fld"><label for="semail">Your e-mail</label><input id="semail" class="inp" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="you@email.com" required value="' + esc(S.pendingEmail || '') + '">' +
-      '<button class="cta" type="submit" id="sbtn">Email me the link</button></div></form>');
+      '<button class="cta" type="submit" id="sbtn">Email me the link</button></div>' + (isInstalled() ? '' : '<a class="small lnk" href="#/install">How to install the app</a>') + '</form>');
   }
   function vSent() {
     return authShell('<div class="wbottom"><h1>Check<br>your e-mail.</h1><p>If <b>' + esc(S.pendingEmail || 'that address') + '</b> has Pocket Portuguese, a sign-in link is on its way. Open it on this device to come right in.</p>' +
@@ -265,6 +291,100 @@
   }
   function vNotFound() { return '<main class="screen"><div class="empty"><b>Page not found</b><a href="#/">Back to places</a></div></main>'; }
 
+  /* ---------- instalar o app (guia) ---------- */
+  var APP_URL = CFG.APP_URL || 'https://pocket.kitmundi.com/app/';
+  var deferredPrompt = null;
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function isInstalled() {
+    try { if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch (e) {}
+    return navigator.standalone === true;
+  }
+  // kind: ios-safari | ios-other | android | desktop | inapp-ios | inapp-android
+  function platform() {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    var inapp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|\bGSA\/|GoogleApp|Gmail|TikTok|musical_ly|BytedanceWebview|\bLine\/|Snapchat|Twitter|MicroMessenger|WhatsApp|Pinterest|LinkedInApp|; wv\)/i.test(ua) ||
+      (ios && /AppleWebKit/.test(ua) && !/Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua));
+    if (ios) return inapp ? 'inapp-ios' : /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua) ? 'ios-other' : 'ios-safari';
+    if (android) return inapp ? 'inapp-android' : 'android';
+    return 'desktop';
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; if (/^#\/install/.test(location.hash)) route(); });
+  window.addEventListener('appinstalled', function () { deferredPrompt = null; lsSet('pp_installed', '1'); if (/^#\/install/.test(location.hash)) route(); });
+  function copyLink() {
+    function fallback() {
+      try { var t = document.createElement('textarea'); t.value = APP_URL; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, 999); var ok = document.execCommand('copy'); document.body.removeChild(t); toast(ok ? 'Link copied' : 'Copy this: ' + APP_URL); } catch (e) { toast('Copy this: ' + APP_URL); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(APP_URL).then(function () { toast('Link copied'); }).catch(fallback); else fallback();
+  }
+  var IC = {
+    share: 'M12 3v12M8 7l4-4 4 4M7 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1',
+    add: 'M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM12 8v8M8 12h8',
+    dots: 'M12 5.2v.1M12 12v.1M12 18.7v.1', dots3: 'M5 12h.1M12 12h.1M19 12h.1',
+    fwd: 'M9 5l7 7-7 7', phone: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2', book: 'M5 5a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2zM5 19V5', tabs: 'M8 8h11v11H8zM5 15V5h10',
+    out: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5', home: 'M4 11l8-7 8 7M6 10v10h12V10'
+  };
+  function ic(k, o) { o = o || {}; o.w = o.w || 2.2; return svg(IC[k] || P[k], o); }
+  function step(n, title, body, ill) {
+    return '<li class="istep"><span class="inum">' + n + '</span><div class="itxt"><b>' + title + '</b>' + (body ? '<p>' + body + '</p>' : '') + (ill ? '<div class="ill" aria-hidden="true">' + ill + '</div>' : '') + '</div></li>';
+  }
+  var ILL = {
+    safariBar: '<div class="ibar"><i>' + ic('fwd', { s: 20, stroke: '#9AA8A3' }).replace('<svg', '<svg style="transform:scaleX(-1)"') + '</i><i>' + ic('fwd', { s: 20, stroke: '#9AA8A3' }) + '</i><i class="hot">' + ic('share', { s: 24, stroke: '#0B5D4E' }) + '</i><i>' + ic('book', { s: 20, stroke: '#9AA8A3' }) + '</i><i>' + ic('tabs', { s: 20, stroke: '#9AA8A3' }) + '</i></div><div class="itag">Bottom of Safari</div>',
+    iosRow: '<div class="irow">' + '<span>Add to Favorites</span></div><div class="irow hot"><span>Add to Home Screen</span>' + ic('add', { s: 22, stroke: '#10231F' }) + '</div><div class="irow"><span>Find on Page</span></div>',
+    iosAdd: '<div class="isheet"><span class="mut">Cancel</span><b>Add to Home Screen</b><span class="hot">Add</span></div>',
+    chromeBar: '<div class="ibar top"><i class="url">pocket.kitmundi.com</i><i class="hot">' + ic('dots', { s: 24, stroke: '#0B5D4E' }) + '</i></div><div class="itag">Top right of Chrome</div>',
+    andRow: '<div class="irow"><span>New tab</span></div><div class="irow hot"><span>Install app</span>' + ic('phone', { s: 22, stroke: '#10231F' }) + '</div><div class="irow"><span>Share…</span></div>',
+    iosDots: '<div class="ibar top"><i class="url">instagram.com</i><i class="hot">' + ic('dots3', { s: 26, stroke: '#0B5D4E', w: 3 }) + '</i></div><div class="itag">••• or ⋯ in the corner</div>',
+    iosOpen: '<div class="irow hot"><span>Open in Safari</span>' + ic('out', { s: 22, stroke: '#10231F' }) + '</div>',
+    andOpen: '<div class="irow hot"><span>Open in Chrome / browser</span>' + ic('out', { s: 22, stroke: '#10231F' }) + '</div>'
+  };
+  function warnBox(txt) {
+    return '<div class="iwarn"><b>' + txt + '</b><button class="cta pit" data-act="copylink">' + ic('out', { s: 20, stroke: '#FFF' }) + ' Copy link</button><small>Then paste it in ' + (platform().indexOf('ios') > -1 ? 'Safari' : 'Chrome') + '.</small></div>';
+  }
+  function iosSteps(extraLast) {
+    return '<ol class="isteps">' +
+      step(1, 'Tap the Share button', 'It’s the square with an arrow, at the bottom of the screen.', ILL.safariBar) +
+      step(2, 'Tap “Add to Home Screen”', 'Scroll down the list if you don’t see it.', ILL.iosRow) +
+      step(3, 'Tap “Add”', 'Top right corner. The app icon appears on your Home Screen.', ILL.iosAdd) +
+      step(4, 'Open it from your Home Screen', 'Sign in again with your e-mail and the <b>6-digit code</b>. The Home Screen app doesn’t share your Safari sign-in — this is normal, and you only do it once.', '<div class="ihome">' + ic('home', { s: 26, stroke: '#FFC23D' }) + '<span>Pocket PT</span></div>') + '</ol>';
+  }
+  function androidSteps() {
+    var btn = deferredPrompt ? '<button class="cta" data-act="doinstall">' + ic('dl', { s: 20 }) + ' Install app</button><p class="ialt">Or do it by hand:</p>' : '';
+    return btn + '<ol class="isteps">' +
+      step(1, 'Tap the menu ⋮', 'Top right corner of Chrome.', ILL.chromeBar) +
+      step(2, 'Tap “Install app”', 'Or “Add to Home screen” on some phones.', ILL.andRow) +
+      step(3, 'Open it from your Home Screen', 'If it asks you to sign in, use your e-mail and the <b>6-digit code</b>.', '<div class="ihome">' + ic('home', { s: 26, stroke: '#FFC23D' }) + '<span>Pocket PT</span></div>') + '</ol>';
+  }
+  function vInstall() {
+    var k = platform(), body = '', head = 'Add it to your phone. Works offline, opens in one tap.';
+    if (isInstalled()) { head = 'You’re all set.'; body = '<div class="idone">' + ic('tick', { s: 28, stroke: '#0B5D4E', w: 3 }) + '<p>Pocket Portuguese is installed on this phone.</p></div>'; }
+    else if (k === 'desktop') {
+      body = '<div class="ibig"><div class="itag">Open this on your phone</div><b>pocket.kitmundi.com/app</b></div><p class="ip">Pocket Portuguese is made for your phone. Open the address above in your phone’s browser, then follow the steps to add it to your Home Screen.</p><button class="cta" data-act="copylink">' + ic('out', { s: 20 }) + ' Copy link</button>';
+    } else if (k === 'inapp-ios' || k === 'inapp-android') {
+      var ios = k === 'inapp-ios';
+      body = warnBox('This browser can’t install the app. Open it in ' + (ios ? 'Safari' : 'Chrome') + ' first.') +
+        '<ol class="isteps">' + step(1, 'Tap ••• or ⋯', 'In a corner of this screen.', ILL.iosDots) + step(2, 'Choose “Open in browser”', ios ? 'It opens in Safari.' : 'It opens in Chrome.', ios ? ILL.iosOpen : ILL.andOpen) + step(3, 'Come back to this page', 'You’ll see the steps to add the app.', '') + '</ol>';
+    } else if (k === 'ios-other') {
+      body = '<div class="iwarn soft"><b>Safari is the safest way to install on iPhone.</b><button class="cta pit" data-act="copylink">' + ic('out', { s: 20, stroke: '#FFF' }) + ' Copy link</button><small>Paste it in Safari, or follow the steps here.</small></div>' + iosSteps();
+    } else if (k === 'ios-safari') body = iosSteps();
+    else body = androidSteps();
+    var back = ACC.apiMode && !ACC.hasSession() ? 'Back' : lsGet('pp_install_seen') && !/from=login/.test(location.hash) ? 'Back' : 'Maybe later';
+    return '<main class="screen install"><div class="brand">' + logo('#0B5D4E', '#FFC23D', 34) + '<b>pocket portuguese</b></div><h1 class="h1">Install the app</h1><p class="sub">' + head + '</p>' + body +
+      '<button class="cta ghost" data-act="installback">' + (isInstalled() ? 'Back' : back) + '</button></main>';
+  }
+  function vInstallBanner() {
+    if (isInstalled() || platform() === 'desktop') return '';
+    var t = +lsGet('pp_inst_dismiss') || 0;
+    if (t && Date.now() - t < 4 * 86400000) return '';
+    return '<div class="ibanner" role="region" aria-label="Install the app"><a href="#/install">' + svg(IC.phone, { s: 26, stroke: '#FFC23D', w: 2 }) + '<span><b>Install the app</b><i>Works offline</i></span></a><button data-act="dismissinst" aria-label="Dismiss">' + svg('M6 6l12 12M18 6L6 18', { s: 16, stroke: '#DCEBE5', w: 2.5 }) + '</button></div>';
+  }
+  function maybeAutoGuide() {
+    if (!ACC.apiMode || !ACC.hasSession() || isInstalled() || lsGet('pp_install_seen') || lsGet('pp_installed')) return false;
+    lsSet('pp_install_seen', '1'); return true;
+  }
+
   /* ---------- roteador ---------- */
   function wakeOn() { if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(function (w) { wake = w; }).catch(function () {}); }
   function wakeOff() { if (wake) { wake.release().catch(function () {}); wake = null; } }
@@ -275,7 +395,7 @@
     upd(); tick = setInterval(upd, 1000);
   }
   function route() {
-    var h = location.hash || '#/', parts = h.slice(2).split('/'), r = parts[0], html;
+    var h = location.hash || '#/', parts = h.split('?')[0].slice(2).split('/'), r = parts[0], html;
     if (curHash && curHash.indexOf('#/card') !== 0 || !curHash) { if (curHash) prevHash = curHash; }
     curHash = h;
     audio.pause(); setPlaying(null);
@@ -284,12 +404,13 @@
     var authR = r === 'signin' || r === 'sent' || r === 'noaccess';
     if (!ACC.apiMode && authR) { location.replace('#/'); return; }
     if (ACC.apiMode) {
-      if (!ACC.hasSession()) { if (r !== 'signin' && r !== 'sent') { location.replace('#/signin'); return; } }
+      if (!ACC.hasSession()) { if (r !== 'signin' && r !== 'sent' && r !== 'install') { location.replace('#/signin'); return; } }
       else if (r === 'signin' || r === 'sent') { location.replace('#/'); return; }
-      else if (!(ENT.core || ENT.complete)) { if (r !== 'noaccess') { location.replace('#/noaccess'); return; } }
+      else if (!(ENT.core || ENT.complete)) { if (r !== 'noaccess' && r !== 'install') { location.replace('#/noaccess'); return; } }
       else if (r === 'noaccess') { location.replace('#/'); return; }
     }
-    if (!authR && !S.onboarded && r !== 'welcome') { location.replace('#/welcome'); return; }
+    if (r === '' && S.onboarded && maybeAutoGuide()) { location.replace('#/install?from=login'); return; }
+    if (!authR && !S.onboarded && r !== 'welcome' && r !== 'install') { location.replace('#/welcome'); return; }
     if (S.onboarded && r === 'welcome') { location.replace('#/'); return; }
     switch (r) {
       case 'welcome': html = vWelcome(); break;
@@ -303,6 +424,7 @@
       case 'show': html = vShow(); break;
       case 'saved': html = vSaved(); break;
       case 'me': html = vMe(); break;
+      case 'install': html = vInstall(); break;
       default: html = vNotFound();
     }
     if (html === '') return;
@@ -346,7 +468,12 @@
       S.email = em; save();
       ACC.restorePurchases(em).then(function (r) { toast(r.ok ? 'Purchases restored.' : 'E-mail saved. Restore will work once checkout is connected.'); refreshEnt().then(route); });
     }
+    else if (act === 'rmphoto') { try { localStorage.removeItem('pp_photo'); } catch (er) {} route(); }
     else if (act === 'recheck') { recheck(true); }
+    else if (act === 'copylink') { copyLink(); }
+    else if (act === 'dismissinst') { lsSet('pp_inst_dismiss', String(Date.now())); var bn = document.querySelector('.ibanner'); if (bn) bn.remove(); }
+    else if (act === 'installback') { if (ACC.hasSession()) lsSet('pp_install_seen', '1'); location.hash = '#/'; }
+    else if (act === 'doinstall') { if (deferredPrompt) { var dp = deferredPrompt; deferredPrompt = null; dp.prompt(); dp.userChoice.then(function (c) { if (c && c.outcome === 'accepted') lsSet('pp_installed', '1'); route(); }).catch(function () { route(); }); } }
     else if (act === 'signout') { ACC.signOut(); ENT = emptyEnt(); S.pendingEmail = ''; save(); location.hash = '#/signin'; }
     else if (act === 'resend') {
       b.disabled = true; b.textContent = 'Sending…';
@@ -354,7 +481,7 @@
         .catch(function (err) { toast(err.message === 'Failed to fetch' ? 'Can’t reach the server. Check your connection.' : err.message); S.sentAt = 0; startResendTimer(); });
     }
     else if (act === 'reset') {
-      if (confirm('Erase your trip, saved phrases and settings on this device?')) { localStorage.removeItem('pp_state'); ACC.resetLocal(); S = { saved: [], rate: 1 }; location.hash = '#/'; location.reload(); }
+      if (confirm('Erase your trip, saved phrases and settings on this device?')) { localStorage.removeItem('pp_state'); try { localStorage.removeItem('pp_photo'); } catch (er) {} ACC.resetLocal(); S = { saved: [], rate: 1 }; location.hash = '#/'; location.reload(); }
     }
   });
   document.addEventListener('submit', function (e) {
@@ -365,11 +492,16 @@
   });
   document.addEventListener('input', function (e) {
     if (e.target.id === 'scode') { var d = e.target.value.replace(/\D/g, '').slice(0, 6); if (d !== e.target.value) e.target.value = d; return; }
+    if (e.target.id === 'mname') { S.name = e.target.value.slice(0, 30); save(); var av = document.querySelector('.pcard .avatar'); if (av && !getPhoto()) av.textContent = firstName() ? firstName().charAt(0).toUpperCase() : 'oi'; return; }
     if (e.target.id !== 'q') return;
     var res = document.getElementById('results'), body = document.getElementById('home-body'), html = searchResults(e.target.value);
     if (html == null) { res.hidden = true; body.hidden = false; res.innerHTML = ''; } else { res.innerHTML = html; res.hidden = false; body.hidden = true; }
   });
   document.addEventListener('change', function (e) {
+    if (e.target.id === 'mphoto' && e.target.files && e.target.files[0]) {
+      resizePhoto(e.target.files[0], function (d) { if (!d) { toast('Could not use that photo.'); return; } try { localStorage.setItem('pp_photo', d); toast('Photo saved on this phone'); } catch (er) { toast('Could not save the photo.'); } route(); });
+      return;
+    }
     if (e.target.id === 'mdest') { S.dest = e.target.value || null; save(); toast('Saved'); }
     if (e.target.id === 'mdate') { S.date = e.target.value || null; save(); toast('Saved'); }
   });
